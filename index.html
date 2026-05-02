@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dineth Bohingamuwa — Hi,I'm Dineth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  /* =====================================================
+     GLOBAL RESET & VARIABLES
+  ===================================================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050810;
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.08);
+    --border-bright: rgba(255,255,255,0.18);
+    --text: #f0f4ff;
+    --text-muted: rgba(200,210,255,0.55);
+    --accent: #3b82f6;
+    --accent-glow: rgba(59,130,246,0.35);
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --gold: #fbbf24;
+    --glass-bg: rgba(10,14,30,0.72);
+    --glass-border: rgba(255,255,255,0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: 0.35s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* =====================================================
+     ANIMATED MESH BACKGROUND
+  ===================================================== */
+  .mesh-bg {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .mesh-bg::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(59,130,246,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(167,139,250,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 50%, rgba(52,211,153,0.08) 0%, transparent 55%);
+    animation: meshFloat 18s ease-in-out infinite alternate;
+  }
+  .mesh-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 40% at 70% 20%, rgba(251,191,36,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(59,130,246,0.12) 0%, transparent 50%);
+    animation: meshFloat2 22s ease-in-out infinite alternate;
+  }
+  @keyframes meshFloat {
+    0%   { transform: translate(0,0) rotate(0deg) scale(1); }
+    50%  { transform: translate(3%,5%) rotate(3deg) scale(1.04); }
+    100% { transform: translate(-4%,3%) rotate(-2deg) scale(0.97); }
+  }
+  @keyframes meshFloat2 {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(-5%,-4%) rotate(4deg); }
+  }
+
+  /* Noise grain overlay */
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* =====================================================
+     LAYOUT
+  ===================================================== */
+  .wrapper { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* =====================================================
+     NAV
+  ===================================================== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 0;
+    background: rgba(5,8,16,0.6);
+    backdrop-filter: blur(24px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-weight: 800; font-size: 1.25rem;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+    transition: color 0.2s; letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* =====================================================
+     HERO
+  ===================================================== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 120px 24px 80px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: flex; align-items: center; gap: 72px; flex-wrap: wrap;
+  }
+  .hero-text { flex: 1; min-width: 300px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-name {
+    font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.04em; margin-bottom: 20px;
+  }
+  .hero-name .grad {
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 40%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-title {
+    font-size: 1.15rem; color: var(--text-muted); font-weight: 400; line-height: 1.7;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-title span { color: var(--accent2); font-weight: 600; }
+
+  .hero-uni {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 18px;
+    font-size: 0.85rem; color: var(--text-muted); margin-bottom: 36px;
+  }
+  .hero-uni strong { color: var(--text); }
+
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: 100px; font-weight: 600;
+    font-size: 0.92rem; cursor: pointer; text-decoration: none;
+    transition: var(--transition); border: none; font-family: 'Outfit', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; box-shadow: 0 8px 32px rgba(59,130,246,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(59,130,246,0.55); }
+  .btn-ghost {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-bright); transform: translateY(-2px); }
+
+  /* Profile Photo */
+  .profile-area { position: relative; flex-shrink: 0; }
+  .profile-ring {
+    width: 220px; height: 220px; border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    box-shadow: 0 0 60px rgba(59,130,246,0.3), 0 0 120px rgba(167,139,250,0.15);
+    animation: ringGlow 4s ease-in-out infinite alternate;
+    position: relative;
+  }
+  @keyframes ringGlow {
+    0% { box-shadow: 0 0 40px rgba(59,130,246,0.25), 0 0 80px rgba(167,139,250,0.10); }
+    100% { box-shadow: 0 0 80px rgba(59,130,246,0.5), 0 0 160px rgba(167,139,250,0.25); }
+  }
+  .profile-img {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+    background: linear-gradient(135deg, #1e2a4a, #0f172a);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .profile-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .profile-initials {
+    font-size: 3rem; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* LinkedIn verified badge */
+  .linkedin-badge {
+    position: absolute; bottom: 8px; right: 8px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #0077b5, #00a0dc);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,119,181,0.6);
+    border: 3px solid var(--bg);
+    animation: badgePop 0.6s 1s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes badgePop { from{transform:scale(0)} to{transform:scale(1)} }
+  .linkedin-badge svg { width: 20px; height: 20px; }
+
+  /* Floating stats */
+  .hero-stats {
+    display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 20px;
+    backdrop-filter: blur(12px);
+  }
+  .stat-num { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+  .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  /* =====================================================
+     SECTIONS
+  ===================================================== */
+  section { padding: 100px 0; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); opacity: 0.4; }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-desc { color: var(--text-muted); font-size: 1.05rem; max-width: 560px; line-height: 1.7; margin-bottom: 56px; }
+
+  /* =====================================================
+     CARD GRID
+  ===================================================== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s; border-radius: var(--radius);
+    pointer-events: none; z-index: 1;
+  }
+  .card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: var(--border-bright);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .card:hover::before { opacity: 1; }
+
+  /* Card cover image */
+  .card-cover {
+    width: 100%; height: 200px; overflow: hidden; position: relative;
+  }
+  .card-cover img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    filter: brightness(0.85) saturate(1.1);
+  }
+  .card:hover .card-cover img { transform: scale(1.08); filter: brightness(0.95) saturate(1.2); }
+
+  /* Placeholder covers when no image */
+  .card-cover-placeholder {
+    width: 100%; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; overflow: hidden;
+  }
+
+  .card-cover-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,8,16,0.8) 0%, transparent 60%);
+  }
+
+  .card-tag {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    background: rgba(5,8,16,0.7); backdrop-filter: blur(8px);
+    border: 1px solid var(--border-bright);
+    border-radius: 100px; padding: 4px 12px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .card-body { padding: 22px 24px 26px; }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 14px;
+    background: var(--surface-hover); border: 1px solid var(--border);
+  }
+  .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .card-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+  .card-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.25);
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .chip.purple { background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.25); color: var(--accent2); }
+  .chip.green  { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.25); color: var(--accent3); }
+  .chip.gold   { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.25); color: var(--gold); }
+
+  .card-arrow {
+    position: absolute; bottom: 22px; right: 24px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface-hover); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; transition: var(--transition); color: var(--text-muted);
+  }
+  .card:hover .card-arrow {
+    background: var(--accent); border-color: var(--accent);
+    color: white; transform: rotate(45deg);
+  }
+
+  /* =====================================================
+     MODAL OVERLAY
+  ===================================================== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(5,8,16,0.75);
+    backdrop-filter: blur(20px) saturate(1.2);
+  }
+
+  .modal {
+    position: relative; z-index: 1;
+    background: linear-gradient(145deg, rgba(15,22,45,0.95), rgba(8,12,28,0.98));
+    border: 1px solid var(--border-bright);
+    border-radius: 24px;
+    max-width: 720px; width: 100%;
+    max-height: 88vh; overflow-y: auto;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05) inset;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease;
+    opacity: 0;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;
+  }
+  .modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--text-muted);
+    transition: var(--transition); z-index: 2;
+  }
+  .modal-close:hover { background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4); color: #ef4444; transform: rotate(90deg); }
+
+  .modal-hero { position: relative; width: 100%; height: 260px; border-radius: 24px 24px 0 0; overflow: hidden; }
+  .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-hero-placeholder {
+    width: 100%; height: 260px; border-radius: 24px 24px 0 0;
+    display: flex; align-items: center; justify-content: center; font-size: 4rem;
+  }
+  .modal-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,12,28,1) 0%, transparent 50%);
+  }
+
+  .modal-body { padding: 32px 36px 36px; }
+  .modal-tag-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .modal-tag {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: var(--accent);
+  }
+  .modal-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .modal-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 28px; }
+
+  /* Mini gallery */
+  .gallery-title {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 14px;
+  }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+  .gallery-item {
+    border-radius: 12px; overflow: hidden; position: relative;
+    height: 140px; border: 1px solid var(--border);
+    animation: galleryFade 0.5s ease both;
+  }
+  .gallery-item:nth-child(2) { animation-delay: 0.1s; }
+  @keyframes galleryFade { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+    background: var(--surface); font-size: 1.5rem; color: var(--text-muted);
+  }
+  .gallery-placeholder span { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .modal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* =====================================================
+     ABOUT / SKILLS BAR
+  ===================================================== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media(max-width:700px){ .about-grid { grid-template-columns:1fr; } }
+
+  .skill-item { margin-bottom: 20px; }
+  .skill-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .skill-name { font-size: 0.88rem; font-weight: 600; }
+  .skill-pct { font-size: 0.78rem; color: var(--text-muted); }
+  .skill-bar { height: 6px; background: var(--surface-hover); border-radius: 100px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 1.2s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  /* =====================================================
+     CONTACT / FOOTER
+  ===================================================== */
+  .contact-section { padding: 80px 0 40px; }
+  .contact-card {
+    background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(167,139,250,0.05));
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 28px; padding: 64px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+  .contact-desc { color: var(--text-muted); font-size: 1rem; max-width: 420px; margin: 0 auto 40px; line-height: 1.7; }
+
+  .social-icons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .social-btn {
+    width: 60px; height: 60px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: var(--transition); text-decoration: none;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    position: relative; overflow: hidden;
+  }
+  .social-btn::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.3s;
+    border-radius: inherit;
+  }
+  .social-btn:hover { transform: translateY(-4px) scale(1.08); }
+  .social-btn:hover::before { opacity: 1; }
+  .social-btn svg { width: 26px; height: 26px; position: relative; z-index: 1; }
+
+  .social-btn.whatsapp:hover { box-shadow: 0 12px 40px rgba(37,211,102,0.4); border-color: rgba(37,211,102,0.4); }
+  .social-btn.linkedin:hover { box-shadow: 0 12px 40px rgba(0,119,181,0.4); border-color: rgba(0,119,181,0.4); }
+  .social-btn.instagram:hover { box-shadow: 0 12px 40px rgba(228,64,95,0.35); border-color: rgba(228,64,95,0.3); }
+  .social-btn.twitter:hover { box-shadow: 0 12px 40px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+  .social-btn.github:hover { box-shadow: 0 12px 40px rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); }
+  .social-btn.email:hover { box-shadow: 0 12px 40px rgba(59,130,246,0.35); border-color: rgba(59,130,246,0.4); }
+
+  .footer-bottom {
+    text-align: center; padding: 40px 0 24px;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .footer-bottom a { color: var(--accent); text-decoration: none; }
+
+  /* =====================================================
+     DIVIDER
+  ===================================================== */
+  .divider { width: 100%; height: 1px; background: var(--border); margin: 0; }
+
+  /* =====================================================
+     ANIMATIONS
+  ===================================================== */
+  .fade-up { opacity: 0; transform: translateY(30px); }
+  .fade-up.visible { animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @keyframes fadeUp { to { opacity:1; transform:none; } }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.12s; }
+  .stagger-3 { animation-delay: 0.20s; }
+  .stagger-4 { animation-delay: 0.28s; }
+  .stagger-5 { animation-delay: 0.36s; }
+
+  /* =====================================================
+     SCROLLBAR
+  ===================================================== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 100px; }
+
+  /* =====================================================
+     RESPONSIVE
+  ===================================================== */
+  @media(max-width:768px){
+    .hero-inner { gap: 40px; flex-direction: column-reverse; text-align: center; }
+    .hero-cta { justify-content: center; }
+    .hero-uni { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .profile-ring { width: 160px; height: 160px; }
+    .modal-body { padding: 24px; }
+    .contact-card { padding: 40px 24px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANIMATED MESH BACKGROUND -->
+<div class="mesh-bg"></div>
+<div class="grain"></div>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Hi,I'm Dineth</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span>Available for Opportunities</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="grad">Dineth</span><br/>Bohingamuwa
+      </h1>
+      <p class="hero-title">
+        Engineering Technologist & Full-Stack Developer</span><br/>
+Electromechanical Systems · PCB Design · Robotics · Industrial Solutions
+      </p>
+
+      <!-- =============================================
+           UNIVERSITY — Edit institution name here
+      ============================================= -->
+      <div class="hero-uni">
+        🎓 <strong>BET(Hons)</strong> — University of Ruhuna &nbsp;·&nbsp; Faculty of Technology
+      </div>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects ↗</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" style="color:var(--accent);">5+</div>
+          <div class="stat-label">Years Exp.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color:var(--accent2);">5+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" style="color:var(--accent3);">9+</div>
+          <div class="stat-label">Core skills</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PHOTO AREA -->
+    <div class="profile-area">
+      <div class="profile-ring">
+        <div class="profile-img">
+          <!-- =============================================
+               MAIN PROFILE PHOTO HERE
+               Replace the src below with your photo URL
+               e.g. src="https://yoursite.com/photo.jpg"
+               Or use a local file: src="photo.jpg"
+          ============================================= -->
+          <img src="2025_02_10_11_38_IMG_1891.png"&background=1e3a5f&color=60a5fa&size=220&bold=true&font-size=0.38" alt="Dineth Bohingamuwa" onerror="this.style.display='none'; this.parentNode.querySelector('.profile-initials').style.display='flex'"/>
+          <!-- FALLBACK if image fails -->
+          <div class="profile-initials" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; border-radius:50%; background:linear-gradient(135deg,#1e2a4a,#0f172a);">DB</div>
+        </div>
+      </div>
+      <!-- LinkedIn Premium Verified Badge -->
+      <div class="linkedin-badge" title="LinkedIn Premium Verified">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="12" fill="url(#liGrad)"/>
+          <defs><linearGradient id="liGrad" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#0077b5"/><stop offset="100%" stop-color="#00a0dc"/></linearGradient></defs>
+          <path d="M9 12.5L11 14.5L15.5 9.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- =====================================================
+     ABOUT / SKILLS
+===================================================== -->
+<section id="about">
+  <div class="wrapper">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title fade-up">Bridging Software,<br/>Hardware & Design</h2>
+    <div class="section-desc fade-up">
+      Engineering undergraduate with a passion for building end-to-end solutions — from embedded circuits to polished software interfaces. Based in Sri Lanka.
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.8; margin-bottom:24px;">
+          I'm <strong style="color:var(--text);">Dineth Bohingamuwa</strong>, a dedicated Engineering Technologist Undergraduate specializing in the synergy between complex electronics and mechanical systems. With a core focus on electromechanical engineering, I bridge the gap between physical hardware and intelligent software through expert PCB design, precision circuit design, and robotics.
+
+I thrive on problem-solving, whether I am diagnosing intricate hardware failures or architecting embedded systems from the ground up. My mission is to engineer reliable, innovative solutions that push the boundaries of modern technology.
+        </p>
+        <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.8;">
+          From building quadruped robots and smart IoT systems to designing intuitive software and teaching the next generation of engineers — I thrive at the intersection of creativity and technology.
+        </p>
+      </div>
+      <div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">C# / .NET Development</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.85"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Hardware & Electronics</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.90" style="background:linear-gradient(90deg,var(--accent2),var(--accent3))"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">CAD / SolidWorks</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.80" style="background:linear-gradient(90deg,var(--accent3),var(--accent))"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Graphic Design</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.78" style="background:linear-gradient(90deg,var(--gold),var(--accent2))"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Embedded / Robotics</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.75" style="background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-name">Networking & IT Support</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="0.88"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- =====================================================
+     EXPERIENCE SECTION
+===================================================== -->
+<section id="experience">
+  <div class="wrapper">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title fade-up">What I've Done</h2>
+    <p class="section-desc fade-up">A range of professional and technical experiences across multiple domains.</p>
+
+    <div class="cards-grid" id="exp-grid">
+
+      <!-- ——— EXPERIENCE CARD 1: R Tech PC Solutions ——— -->
+      <div class="card fade-up stagger-1" data-modal="exp1">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — R Tech PC Solutions -->
+          <img src="Gemini_Generated_Image_b8lkt2b8lkt2b8lk.png" alt="R Tech PC Solutions"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Experience</div>
+        <div class="card-body">
+          <div class="card-icon">🖥️</div>
+          <div class="card-title">R Tech PC Solutions</div>
+          <div class="card-desc">Hardware repair, PC assembly, networking infrastructure installation and troubleshooting for clients.</div>
+          <div class="card-chips">
+            <span class="chip">Hardware Repair</span>
+            <span class="chip green">Networking</span>
+            <span class="chip purple">IT Support</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— EXPERIENCE CARD 2: CAD / SolidWorks ——— -->
+      <div class="card fade-up stagger-2" data-modal="exp2">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — CAD/SolidWorks -->
+          <img src="2026_04_24_12_06_IMG_7762.JPG" alt="CAD SolidWorks"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Experience</div>
+        <div class="card-body">
+          <div class="card-icon">📐</div>
+          <div class="card-title">Computer Aided Design</div>
+          <div class="card-desc">3D modelling, simulation, and technical drawing using SolidWorks and CAD software for engineering projects.</div>
+          <div class="card-chips">
+            <span class="chip green">SolidWorks</span>
+            <span class="chip">CAD</span>
+            <span class="chip purple">3D Modelling</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— EXPERIENCE CARD 3: Hardware Diagnostics ——— -->
+      <div class="card fade-up stagger-3" data-modal="exp3">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Hardware Diagnostics -->
+          <img src="nicolas-thomas-3GZi6OpSDcY-unsplash.jpg" alt="Hardware Diagnostics"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Experience</div>
+        <div class="card-body">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Hardware Diagnostics & Electronics</div>
+          <div class="card-desc">Electronic and electrical fault finding, circuit repair, component-level diagnostics and soldering.</div>
+          <div class="card-chips">
+            <span class="chip gold">Electronics</span>
+            <span class="chip">Diagnostics</span>
+            <span class="chip green">Soldering</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— EXPERIENCE CARD 4: Graphic Design ——— -->
+      <div class="card fade-up stagger-4" data-modal="exp4">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Graphic Design -->
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=640&q=80" alt="Graphic Design"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Experience</div>
+        <div class="card-body">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Graphic Design</div>
+          <div class="card-desc">Brand identity, print media, and digital graphics using Adobe Photoshop and Illustrator for various clients.</div>
+          <div class="card-chips">
+            <span class="chip purple">Photoshop</span>
+            <span class="chip gold">Illustrator</span>
+            <span class="chip">Branding</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— EXPERIENCE CARD 5: Teaching ——— -->
+      <div class="card fade-up stagger-5" data-modal="exp5">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Teaching -->
+          <img src="2023_11_11_16_37_IMG_1477.JPG" alt="Teaching Experience"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Experience</div>
+        <div class="card-body">
+          <div class="card-icon">👨‍🏫</div>
+          <div class="card-title">Teaching Experience</div>
+          <div class="card-desc">Delivered lectures and practical sessions in ICT and engineering subjects, inspiring the next generation of tech professionals.</div>
+          <div class="card-chips">
+            <span class="chip green">Education</span>
+            <span class="chip">ICT</span>
+            <span class="chip purple">Mentoring</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- =====================================================
+     PROJECTS SECTION
+===================================================== -->
+<section id="projects">
+  <div class="wrapper">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title fade-up">Things I've Built</h2>
+    <p class="section-desc fade-up">Real-world engineering and software projects built with purpose and precision.</p>
+
+    <div class="cards-grid" id="proj-grid">
+
+      <!-- ——— PROJECT 1: Sarasavi Library System ——— -->
+      <div class="card fade-up stagger-1" data-modal="proj1">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Sarasavi Library System -->
+          <img src="2026_04_24_12_23_IMG_7766.PNG" alt="Sarasavi Library Management"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Project</div>
+        <div class="card-body">
+          <div class="card-icon">📚</div>
+          <div class="card-title">Sarasavi Library Management System</div>
+          <div class="card-desc">Full-featured library management system with book cataloguing, member management, and borrowing workflows.</div>
+          <div class="card-chips">
+            <span class="chip">C# .NET</span>
+            <span class="chip green">SQLite</span>
+            <span class="chip purple">WinForms</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— PROJECT 2: Fast Car Rental ——— -->
+      <div class="card fade-up stagger-2" data-modal="proj2">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Fast Car Rental -->
+          <img src="2026_04_22_16_35_IMG_7734.JPG" alt="Fast Car Rental System"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Project</div>
+        <div class="card-body">
+          <div class="card-icon">🚗</div>
+          <div class="card-title">Fast Car Rental System</div>
+          <div class="card-desc">Car rental management platform handling fleet tracking, reservations, billing, and customer records.</div>
+          <div class="card-chips">
+            <span class="chip">C# .NET</span>
+            <span class="chip green">Database</span>
+            <span class="chip gold">Fleet Mgmt</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— PROJECT 3: Quadruped Spider Robot ——— -->
+      <div class="card fade-up stagger-3" data-modal="proj3">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Quadruped Spider Robot -->
+          <img src="Sequence-01.00_17_14_16.Still003.webp" alt="Quadruped Spider Robot"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Project</div>
+        <div class="card-body">
+          <div class="card-icon">🕷️</div>
+          <div class="card-title">Quadruped Spider Robot</div>
+          <div class="card-desc">Four-legged autonomous robot with servo-driven locomotion, sensor navigation, and 3D-printed chassis design.</div>
+          <div class="card-chips">
+            <span class="chip purple">Robotics</span>
+            <span class="chip">Arduino</span>
+            <span class="chip green">3D Print</span>
+            <span class="chip gold">Servo PWM</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— PROJECT 4: Smart Waste Management ——— -->
+      <div class="card fade-up stagger-4" data-modal="proj4">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Smart Waste Management -->
+          <img src="2026_05_02_19_01_IMG_7963.PNG" alt="Smart Waste Management"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Project</div>
+        <div class="card-body">
+          <div class="card-icon">♻️</div>
+          <div class="card-title">Smart Waste Management Composting</div>
+          <div class="card-desc">IoT-enabled composting system with real-time monitoring of temperature, humidity, and decomposition cycles.</div>
+          <div class="card-chips">
+            <span class="chip green">IoT</span>
+            <span class="chip">Sensors</span>
+            <span class="chip purple">ESP32</span>
+            <span class="chip gold">Composting</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <!-- ——— PROJECT 5: Adaptive Torque Controller ——— -->
+      <div class="card fade-up stagger-5" data-modal="proj5">
+        <div class="card-cover">
+          <!-- MAIN IMAGE HERE — Adaptive Torque Controller -->
+          <img src="2026_03_09_11_38_IMG_7075.JPEG" alt="Adaptive Torque Speed Controller"/>
+          <div class="card-cover-overlay"></div>
+        </div>
+        <div class="card-tag">Project</div>
+        <div class="card-body">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Adaptive Torque-Compensated Speed Controller</div>
+          <div class="card-desc">Closed-loop motor speed controller with dynamic torque compensation for consistent performance under variable loads.</div>
+          <div class="card-chips">
+            <span class="chip gold">Control Systems</span>
+            <span class="chip">PID</span>
+            <span class="chip green">Motor Drive</span>
+            <span class="chip purple">Embedded C</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- =====================================================
+     CONTACT / FOOTER
+===================================================== -->
+<section class="contact-section" id="contact">
+  <div class="wrapper">
+    <div class="contact-card">
+      <div class="section-label" style="justify-content:center;">Contact</div>
+      <h2 class="contact-title">Let's Work Together</h2>
+      <p class="contact-desc">Whether it's a project collaboration, tutoring, hardware work, or just a chat — I'd love to hear from you.</p>
+
+      <div class="social-icons">
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/94762870389" class="social-btn whatsapp" target="_blank" title="WhatsApp"
+           aria-label="WhatsApp">
+          <!-- REPLACE the href above with: https://wa.me/YOUR_PHONE_NUMBER -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.524 5.847L0 24l6.337-1.507A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.801 9.801 0 01-5.003-1.369l-.36-.213-3.76.894.952-3.646-.234-.374A9.77 9.77 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/rabindu-dineth-sankalana-4b4385296/" class="social-btn linkedin" target="_blank" title="LinkedIn"
+           aria-label="LinkedIn">
+          <!-- REPLACE href with your LinkedIn URL -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/YOURHANDLE" class="social-btn instagram" target="_blank" title="Instagram"
+           aria-label="Instagram">
+          <!-- REPLACE href with your Instagram URL -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+
+        <!-- X (Twitter) -->
+        <a href="https://x.com/YOURHANDLE" class="social-btn twitter" target="_blank" title="X (Twitter)"
+           aria-label="X Twitter">
+          <!-- REPLACE href with your X/Twitter URL -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/Rabindu1" class="social-btn github" target="_blank" title="GitHub"
+           aria-label="GitHub">
+          <!-- REPLACE href with your GitHub URL -->
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:YOUR@EMAIL.COM" class="social-btn email" title="Email" aria-label="Email">
+          <!-- REPLACE href with your email -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-bottom">
+  <div class="wrapper">
+    <p>© 2025 <a href="#">Dineth Bohingamuwa</a>. Crafted with ❤️ — University of Ruhuna, Sri Lanka.</p>
+  </div>
+</div>
+
+<!-- =====================================================
+     MODAL OVERLAY (Single reusable modal)
+===================================================== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal" id="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- =====================================================
+     MODAL DATA (Edit content & images here)
+===================================================== -->
+<script>
+/* =======================================================
+   MODAL DEFINITIONS
+   For each modal, edit:
+   - coverImg: URL of the main cover image
+   - gallery1, gallery2: URLs of the 2 gallery images
+   - title, tag, desc, chips: text content
+======================================================= */
+const MODALS = {
+
+  /* ——— EXPERIENCE 1: R Tech PC Solutions ——— */
+  exp1: {
+    tag: "Experience · IT & Networking",
+    coverImg: "Gemini_Generated_Image_b8lkt2b8lkt2b8lk.png",
+    /* MODAL GALLERY IMAGE 1 HERE — R Tech */
+    gallery1: "2026_05_02_19_37_IMG_7964.jpg",
+    /* MODAL GALLERY IMAGE 2 HERE — R Tech */
+    gallery2: "CCTV-O.jpg",
+    title: "R Tech PC Solutions",
+    desc: "Worked as a hardware technician and networking specialist at R Tech PC Solutions. Responsibilities included diagnosing and repairing desktop and laptop computers, assembling custom PC builds, configuring LAN/WAN networks, installing structured cabling, and providing on-site IT support to residential and business clients across the region. Developed strong troubleshooting skills and hands-on experience with a wide range of hardware components and networking equipment.",
+    chips: [
+      {label:"Hardware Repair", c:""},
+      {label:"LAN/WAN", c:"green"},
+      {label:"PC Assembly", c:""},
+      {label:"IT Support", c:"purple"},
+      {label:"Structured Cabling", c:"gold"}
+    ]
+  },
+
+  /* ——— EXPERIENCE 2: CAD / SolidWorks ——— */
+  exp2: {
+    tag: "Experience · Engineering Design",
+    coverImg: "https://images.unsplash.com/photo-1581092160562-40aa08e12a2c?w=900&q=85",
+    /* MODAL GALLERY IMAGE 1 HERE — CAD */
+    gallery1: "2025_08_27_10_22_IMG_4716.JPG",
+    /* MODAL GALLERY IMAGE 2 HERE — CAD */
+    gallery2: "2025_08_26_12_25_IMG_4706.PNG",
+    title: "Computer Aided & SolidWorks Design",
+    desc: "Extensive experience with SolidWorks and other CAD platforms for academic and personal engineering projects. Produced parametric 3D models, technical assemblies, engineering drawings (GD&T), and ran FEA simulations for structural analysis. Also worked on product design concepts and prepared manufacturing-ready drawings for 3D printing and machining.",
+    chips: [
+      {label:"SolidWorks", c:"green"},
+      {label:"CAD Drafting", c:""},
+      {label:"FEA Simulation", c:"purple"},
+      {label:"3D Modelling", c:""},
+      {label:"GD&T", c:"gold"}
+    ]
+  },
+
+  /* ——— EXPERIENCE 3: Hardware Diagnostics ——— */
+  exp3: {
+    tag: "Experience · Electronics",
+    coverImg: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?w=900&q=85",
+    /* MODAL GALLERY IMAGE 1 HERE — Electronics */
+    gallery1: "2026_01_12_21_30_IMG_6523.jpg",
+    /* MODAL GALLERY IMAGE 2 HERE — Electronics */
+    gallery2: "2026_01_09_14_35_IMG_6461.PNG",
+    title: "Hardware Diagnostics & Electronic Repair",
+    desc: "Skilled in component-level electronic diagnostics and repair across consumer electronics, embedded boards, and power supplies. Proficient with oscilloscopes, multimeters, function generators, and logic analysers for fault finding. Experienced in SMD soldering, PCB rework, and reflow techniques. Handles electrical faults including motor drive circuits, power regulation, and signal conditioning.",
+    chips: [
+      {label:"PCB Repair", c:"gold"},
+      {label:"SMD Soldering", c:""},
+      {label:"Oscilloscope", c:"green"},
+      {label:"Circuit Analysis", c:"purple"},
+      {label:"Power Electronics", c:""}
+    ]
+  },
+
+  /* ——— EXPERIENCE 4: Graphic Design ——— */
+  exp4: {
+    tag: "Experience · Creative",
+    coverImg: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=85",
+    /* MODAL GALLERY IMAGE 1 HERE — Design */
+    gallery1: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80",
+    /* MODAL GALLERY IMAGE 2 HERE — Design */
+    gallery2: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80",
+    title: "Graphic Design (Photoshop & Illustrator)",
+    desc: "Creative graphic designer with experience producing brand identities, posters, social media content, brochures, and digital artwork for clients across multiple industries. Proficient in Adobe Photoshop for photo manipulation and compositing, and Adobe Illustrator for vector illustration, logo design, and print-ready artwork. Strong eye for typography and layout.",
+    chips: [
+      {label:"Photoshop", c:"purple"},
+      {label:"Illustrator", c:"gold"},
+      {label:"Logo Design", c:""},
+      {label:"Print Media", c:"green"},
+      {label:"Brand Identity", c:""}
+    ]
+  },
+
+  /* ——— EXPERIENCE 5: Teaching ——— */
+  exp5: {
+    tag: "Experience · Education",
+    coverImg: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=85",
+    /* MODAL GALLERY IMAGE 1 HERE — Teaching */
+    gallery1: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80",
+    /* MODAL GALLERY IMAGE 2 HERE — Teaching */
+    gallery2: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80",
+    title: "Teaching Experience",
+    desc: "Served as a teacher delivering theory and practical lessons in ICT, electronics, and computing subjects. Developed lesson plans, assessments, and lab exercises tailored to student levels. Fostered a hands-on learning environment with emphasis on real-world applications. Acted as a mentor for junior students on engineering and project work, guiding final-year projects and presentations.",
+    chips: [
+      {label:"ICT Education", c:"green"},
+      {label:"Curriculum Dev", c:""},
+      {label:"Mentoring", c:"purple"},
+      {label:"Lab Sessions", c:"gold"},
+      {label:"Assessment", c:""}
+    ]
+  },
+
+  /* ——— PROJECT 1: Sarasavi Library ——— */
+  proj1: {
+    tag: "Project · Software",
+    coverImg: "2026_04_24_12_23_IMG_7766.PNG",
+    /* MODAL GALLERY IMAGE 1 HERE — Library System */
+    gallery1: "2026_04_24_11_53_IMG_7749.JPG",
+    /* MODAL GALLERY IMAGE 2 HERE — Library System */
+    gallery2: "2026_04_24_11_53_IMG_7754.JPG",
+    title: "Sarasavi Library Management System",
+    desc: "A comprehensive desktop library management system built in C# with a SQLite backend for imbs green university. Features include book cataloguing with ISBN lookup, member registration and management, borrowing and return workflows with automated due-date calculations, fine management, search and filtering, and printable reports. Designed with a clean WinForms UI optimised for library staff efficiency. The system handles multi-copy books, reservations, and generates analytics dashboards for library administrators.",
+    chips: [
+      {label:"C#", c:""},
+      {label:"SQLite", c:"green"},
+      {label:"WinForms", c:"purple"},
+      {label:"CRUD", c:""},
+      {label:"Reports", c:"gold"}
+    ]
+  },
+
+  /* ——— PROJECT 2: FOT Car Rental ——— */
+  proj2: {
+    tag: "Project · Software",
+    coverImg: "2026_04_22_16_35_IMG_7734.JPG",
+    /* MODAL GALLERY IMAGE 1 HERE — Car Rental */
+    gallery1: "2026_04_22_16_13_IMG_7731.JPG",
+    /* MODAL GALLERY IMAGE 2 HERE — Car Rental */
+    gallery2: "2026_04_22_16_12_IMG_7729.JPG",
+    title: "Fast Car Rental System",
+    desc: "An end-to-end car rental management application developed in C++. Manages full fleet inventory with vehicle details, availability calendars, and maintenance schedules. Customer portal allows booking, reservation management, and history viewing. Billing module auto-calculates rental costs with discounts, taxes, and damage fees. Admin dashboard provides real-time utilisation rates, revenue analytics, and vehicle status tracking.",
+    chips: [
+      {label:"C++", c:""},
+      {label:"SQL Database", c:"green"},
+      {label:"Fleet Mgmt", c:"gold"},
+      {label:"Billing", c:"purple"},
+      {label:"Dashboard", c:""}
+    ]
+  },
+
+  /* ——— PROJECT 3: Quadruped Spider Robot ——— */
+  proj3: {
+    tag: "Project · Robotics",
+    coverImg: "2026_05_02_18_42_IMG_7961.JPG",
+    /* MODAL GALLERY IMAGE 1 HERE — Robot */
+    gallery1: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
+    /* MODAL GALLERY IMAGE 2 HERE — Robot */
+    gallery2: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=600&q=80",
+    title: "Quadruped Spider Robot",
+    desc: "A four-legged bio-inspired walking robot designed and built from scratch. The chassis was designed in SolidWorks and 3D printed in PLA. Each leg uses a 3-DOF servo configuration controlled via PWM signals from an Arduino Mega. Inverse kinematics algorithms compute leg positions for stable gait patterns (tripod and wave gaits). The robot uses ultrasonic sensors for obstacle detection and avoidance, and an IMU for balance correction on uneven terrain.",
+    chips: [
+      {label:"Arduino", c:""},
+      {label:"Servo PWM", c:"gold"},
+      {label:"Inverse Kinematics", c:"purple"},
+      {label:"3D Printing", c:"green"},
+      {label:"SolidWorks", c:""},
+      {label:"IMU Sensor", c:""}
+    ]
+  },
+
+  /* ——— PROJECT 4: Smart Waste Management ——— */
+  proj4: {
+    tag: "Project · IoT",
+    coverImg: "2025_05_23_17_16_IMkG_3620.JPG",
+    /* MODAL GALLERY IMAGE 1 HERE — Waste System */
+    gallery1: "2026_05_02_18_57_IMG_7962.JPEG",
+    /* MODAL GALLERY IMAGE 2 HERE — Waste System */
+    gallery2: "2025_05_23_17_16_IMG_3620.JPG",
+    title: "Smart Waste Management Composting System",
+    desc: "An IoT-based composting monitoring and control system designed to optimise organic waste decomposition. ESP32 microcontrollers collect real-time data from temperature, humidity, and gas sensors (CO₂, NH₃) inside the composting chamber. A cloud dashboard (built with MQTT and Node-RED) visualises all sensor data and sends alerts when conditions deviate from optimal ranges. Automated ventilation and moisture control actuators respond to sensor readings, significantly reducing composting time.",
+    chips: [
+      {label:"ESP8266", c:"purple"},
+      {label:"IoT / MQTT", c:"green"},
+      {label:"Node-RED", c:""},
+      {label:"Sensors", c:"gold"},
+      {label:"Automation", c:""},
+      {label:"Cloud Dashboard", c:""}
+    ]
+  },
+
+  /* ——— PROJECT 5: Adaptive Torque Controller ——— */
+  proj5: {
+    tag: "Project · Embedded Systems",
+    coverImg: "2026_03_09_11_38_IMG_7075.JPEG",
+    /* MODAL GALLERY IMAGE 1 HERE — Controller */
+    gallery1: "2025_10_31_10_42_IMG_5591.jpg",
+    /* MODAL GALLERY IMAGE 2 HERE — Controller */
+    gallery2: "2025_10_28_10_41_IMG_5565.JPG",
+    title: "Adaptive Torque-Compensated Speed Controller",
+    desc: "A closed-loop motor speed control system with real-time adaptive torque compensation. A PID controller maintains target RPM using encoder feedback while a torque-observer algorithm detects load disturbances and preemptively adjusts the drive signal before speed drops occur. Implemented in Embedded C on an STM32 microcontroller with a custom gate-driver PCB for a BLDC motor. Tested across varying mechanical loads, achieving ±1% speed regulation under full-load step changes.",
+    chips: [
+      {label:"STM32", c:"purple"},
+      {label:"PID Control", c:""},
+      {label:"Embedded C", c:"gold"},
+      {label:"BLDC Drive", c:"green"},
+      {label:"Encoder", c:""},
+      {label:"PCB Design", c:""}
+    ]
+  }
+};
+</script>
+
+<!-- =====================================================
+     JAVASCRIPT: Interactions, Modals, Animations
+===================================================== -->
+<script>
+// ── 3D CARD TILT ──────────────────────────────────────
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `translateY(-8px) scale(1.01) rotateY(${x*10}deg) rotateX(${-y*7}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ── MODAL ─────────────────────────────────────────────
+const overlay  = document.getElementById('modal');
+const box      = document.getElementById('modal-box');
+const content  = document.getElementById('modal-content');
+const closeBtn = document.getElementById('modal-close');
+const backdrop = document.getElementById('modal-backdrop');
+
+function chipHTML(label, c) {
+  return `<span class="chip ${c}">${label}</span>`;
+}
+
+function openModal(id) {
+  const d = MODALS[id];
+  if (!d) return;
+
+  const coverHTML = d.coverImg
+    ? `<div class="modal-hero"><img src="${d.coverImg}" alt="${d.title}" loading="lazy"/><div class="modal-hero-overlay"></div></div>`
+    : `<div class="modal-hero-placeholder" style="background:linear-gradient(135deg,#1e3a5f,#0f172a);">🖥️</div>`;
+
+  const g1HTML = d.gallery1
+    ? `<div class="gallery-item"><img src="${d.gallery1}" alt="Gallery 1" loading="lazy"/></div>`
+    : `<div class="gallery-item"><div class="gallery-placeholder"><span>📷</span><span>Gallery Image 1</span></div></div>`;
+
+  const g2HTML = d.gallery2
+    ? `<div class="gallery-item"><img src="${d.gallery2}" alt="Gallery 2" loading="lazy"/></div>`
+    : `<div class="gallery-item"><div class="gallery-placeholder"><span>📷</span><span>Gallery Image 2</span></div></div>`;
+
+  content.innerHTML = `
+    ${coverHTML}
+    <div class="modal-body">
+      <div class="modal-tag-row"><span class="modal-tag">${d.tag}</span></div>
+      <h2 class="modal-title">${d.title}</h2>
+      <p class="modal-desc">${d.desc}</p>
+      <div class="gallery-title">📸 Gallery</div>
+      <div class="gallery-grid">
+        ${g1HTML}
+        ${g2HTML}
+      </div>
+      <div class="modal-chips">
+        ${d.chips.map(c => chipHTML(c.label, c.c)).join('')}
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.card[data-modal]').forEach(card => {
+  card.addEventListener('click', () => openModal(card.dataset.modal));
+});
+
+closeBtn.addEventListener('click', closeModal);
+backdrop.addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+// ── SCROLL ANIMATIONS ─────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── SKILL BARS ────────────────────────────────────────
+const skillObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+        fill.style.transform = `scaleX(${fill.dataset.w})`;
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.about-grid').forEach(el => skillObserver.observe(el));
+
+// ── GSAP HERO ENTRANCE ────────────────────────────────
+if (typeof gsap !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.hero-badge',   { opacity:0, y:20, duration:0.7 })
+    .from('.hero-name',    { opacity:0, y:40, duration:0.9 }, '-=0.4')
+    .from('.hero-title',   { opacity:0, y:25, duration:0.7 }, '-=0.5')
+    .from('.hero-uni',     { opacity:0, y:20, duration:0.6 }, '-=0.4')
+    .from('.hero-cta',     { opacity:0, y:20, duration:0.6 }, '-=0.4')
+    .from('.hero-stats .stat', { opacity:0, y:20, stagger:0.1, duration:0.5 }, '-=0.3')
+    .from('.profile-ring', { opacity:0, scale:0.8, duration:1.0, ease:'back.out(1.4)' }, 0.3);
+}
+</script>
+
+</body>
+</html>
